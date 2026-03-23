@@ -1,6 +1,6 @@
 import pandas as pd
 
-df = pd.read_csv('dados-Instituições-Individuais-resumo.csv', sep=';')
+df = pd.read_csv('dados-Instituições-Individuais-DR.csv', sep=';')
 
 df_filtrado = df[
     (df['Instituição'] == 'BANCO MASTER S/A') |
@@ -18,3 +18,6 @@ df_filtrado.drop(columns=['Column1'], inplace=True)
 print(df_filtrado.dtypes)
 
 print(df_filtrado.isna().sum())
+
+df_filtrado.to_csv('dados-tratados-banco-master-DR.csv', sep=';', index=False, encoding='utf-8-sig')
+print("✅ Arquivo salvo: dados-tratados-banco-master-DR.csv")
